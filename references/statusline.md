@@ -1,0 +1,7 @@
+# Codex CLI statusline
+
+Confirm this is a request about the Codex terminal app. The footer is not the desktop Plan or Outputs sidebar. Inspect the installed CLI command palette or the public configuration reference before proposing a change; options can differ by version.
+
+For a requested footer, choose the smallest supported set of fields that answers the user's need. For example, a session indicator or documented usage field is preferable to adding another custom provider. Use the supported statusline selector when exposed. The [public configuration reference](https://developers.openai.com/codex/config-reference) documents `tui.status_line` as an ordered list of identifiers; get exact identifiers from the installed client and preserve the original list before an approved edit. If the host explicitly supports a custom provider and the user requests one, follow that host's documented provider contract, test it in a disposable session, and use only the display data the user approved. Do not inspect credential storage, add recurring processes, or persist settings on the user's behalf unless authorized. The skill does not supply or enable a custom provider.
+
+After an approved change, inspect the actual terminal rendering; when a field is unsupported, say so and keep the existing footer. Record how to undo a persistent change. Do not claim a custom footer if all that was delivered is a configuration suggestion.

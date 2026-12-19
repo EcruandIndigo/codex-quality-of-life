@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Quality of Life"
+  short_description: "Timers, progress, plans, diagrams, and previews"
+  default_prompt: "Use $codex-quality-of-life to make this task easier to track, understand, or verify."

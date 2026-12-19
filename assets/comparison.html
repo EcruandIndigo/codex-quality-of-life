@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Compare two estimates</title>
+<style>
+:root { color-scheme: light dark; font: 100%/1.5 system-ui, sans-serif; }
+main { max-width: 38rem; margin: auto; padding: 1.5rem; }
+label, meter { display: block; }
+input, meter { width: 100%; }
+table { border-collapse: collapse; width: 100%; margin-block: 1rem; }
+th, td { border-bottom: 1px solid; padding: .5rem; text-align: start; }
+:focus-visible { outline: 3px solid; outline-offset: 4px; }
+</style>
+</head>
+<body><main>
+<h1>Compare two estimates</h1>
+<p>Illustrative values only. Option A stays fixed; adjust the Option B estimate in minutes.</p>
+<label for="minutes">Option B estimate</label>
+<input id="minutes" type="range" min="0" max="120" value="45" step="1" disabled>
+<noscript><p>JavaScript is off. The table still shows the starting comparison.</p></noscript>
+<table>
+<caption>Estimated time in minutes</caption>
+<thead><tr><th scope="col">Option</th><th scope="col">Minutes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Option A</th><td>60 <meter min="0" max="120" value="60" aria-label="Option A minutes"></meter></td></tr>
+<tr><th scope="row">Option B</th><td><span id="value-b">45</span> <meter id="meter-b" min="0" max="120" value="45" aria-label="Option B minutes"></meter></td></tr>
+</tbody></table>
+<p id="difference" role="status">Option B is 15 minutes shorter.</p>
+</main>
+<script>
+"use strict";
+const slider = document.getElementById("minutes");
+const value = document.getElementById("value-b");
+const meter = document.getElementById("meter-b");
+const status = document.getElementById("difference");
+function update() {
+  const minutes = slider.valueAsNumber;
+  const delta = minutes - 60;
+  const amount = Math.abs(delta);
+  const units = amount === 1 ? "minute" : "minutes";
+  value.textContent = String(minutes);
+  meter.value = minutes;
+  status.textContent = delta === 0 ? "Both estimates are equal." :
+    "Option B is " + amount + " " + units + (delta < 0 ? " shorter." : " longer.");
+}
+slider.addEventListener("input", update);
+slider.disabled = false;
+update();
+</script>
+</body></html>
