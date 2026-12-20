@@ -1,12 +1,36 @@
 # Codex Quality of Life
 
-One discoverable Codex skill with six bundled workflows: timing/calibration, desktop progress and previews, system explanations, conversation visualization, saved Plan, and the CLI statusline. The optional companion module adds evidence review, browser checks, writing polish and explicit settings work. No other skill installation is required; app-specific rendering and UI controls still depend on what the current host exposes.
+Track a Codex task from the first time estimate to the final check. This skill brings a task timer, progress reports, local previews and CLI statusline guidance into one place.
 
-## Install and use
+## Install in a Codex project
 
-Copy this entire folder as `codex-quality-of-life` into `.agents/skills/` for one project or `~/.agents/skills/` for your user. In a new Codex session, invoke `$codex-quality-of-life` and name the task or surface. Update an existing installation deliberately rather than installing a duplicate. This bundle does not install hooks, activate a footer provider, change settings, or ship any live timing database.
+From the project root, use Node.js and the [skills CLI](https://github.com/vercel-labs/skills). The first command lists the available skill. The second installs it in this project.
 
-Python 3 and its standard library are needed for the timer, but not the text workflows or offline example visual. Timer state is machine-local and outside the repository by default.
+```sh
+npx skills add EcruandIndigo/codex-quality-of-life --list
+npx skills add EcruandIndigo/codex-quality-of-life -a codex --skill codex-quality-of-life
+```
+
+Prefer a manual install? [Download the v1.0.0 ZIP](https://github.com/EcruandIndigo/codex-quality-of-life/releases/download/v1.0.0/codex-quality-of-life-v1.0.0.zip), extract it and place the `codex-quality-of-life` folder in `.agents/skills/`. For all projects, use `~/.agents/skills/` instead. Choose one location and back up an existing copy before replacing it.
+
+Start a new Codex session in your project.
+
+## Try it
+
+> $codex-quality-of-life Track this task. Show the next milestone and estimated time remaining. When it finishes, compare the estimate with the actual duration.
+
+| Goal | Workflow |
+|---|---|
+| Compare estimates with elapsed work | [Task timing](references/timing.md) |
+| Show progress or reopen a local preview | [Desktop controls](references/desktop.md) |
+| Explain a system with a diagram | [System explanation](references/explanation.md) |
+| Compare scenarios in a conversation | [Visualizations](references/visualization.md) |
+| Save a proposal for review | [Plans](references/plan.md) |
+| Configure the terminal footer | [CLI statusline](references/statusline.md) |
+
+The [companion guide](references/companions.md) covers evidence review, browser checks, writing and settings. The timer uses Python 3 and stores its history locally outside the repository by default. You can use the text workflows and [offline comparison example](assets/comparison.html) without Python.
+
+Desktop features depend on your Codex client. Installation leaves hooks, settings and the CLI footer unchanged.
 
 ## References
 
@@ -16,3 +40,7 @@ Python 3 and its standard library are needed for the timer, but not the text wor
 - [Codex configuration reference](https://developers.openai.com/codex/config-reference)
 
 Run `python3 -B -m unittest discover -s tests -v` to exercise the local bundle.
+
+---
+
+**Related tools** · [Codex Usage Widget](https://github.com/EcruandIndigo/codex-usage-widget) · [Gauntlet Loop](https://github.com/EcruandIndigo/gauntlet-loop) · [All six projects](https://github.com/EcruandIndigo#readme)
